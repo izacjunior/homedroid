@@ -39,11 +39,27 @@ android {
     defaultConfig {
         // Diagnostic package is isolated so it installs alongside the production Homedroid app.
         val isUsbSafTest = providers.gradleProperty("usbSafTest").orNull == "true"
-        applicationId = if (isUsbSafTest) "dev.homedroid.usbsafdiagnostic" else "dev.homedroid"
+        val isStorageBridge = providers.gradleProperty("storageBridge").orNull == "true"
+        applicationId = when {
+            isStorageBridge -> "dev.homedroid.storagebridge"
+            isUsbSafTest -> "dev.homedroid.usbsafdiagnostic"
+            else -> "dev.homedroid"
+        }
+        manifestPlaceholders["mainActivityEnabled"] = (!isUsbSafTest && !isStorageBridge).toString()
+        manifestPlaceholders["usbSafDiagnosticEnabled"] = isUsbSafTest.toString()
+        manifestPlaceholders["storageBridgeActivityEnabled"] = isStorageBridge.toString()
         minSdk = 26
         targetSdk = 36
-        versionCode = if (isUsbSafTest) 22000 else 21010
-        versionName = if (isUsbSafTest) "2.2.0" else "2.1.1"
+        versionCode = when {
+            isStorageBridge -> 23000
+            isUsbSafTest -> 22000
+            else -> 21010
+        }
+        versionName = when {
+            isStorageBridge -> "2.3.0"
+            isUsbSafTest -> "2.2.0"
+            else -> "2.1.1"
+        }
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 
