@@ -37,13 +37,13 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // Hardware checks can run beside the release install without replacing its data.
-        applicationId = if (providers.gradleProperty("usbSafTest").orNull == "true") "dev.homedroid.usbsafdiagnostic" else "dev.homedroid"
+        // Diagnostic package is isolated so it installs alongside the production Homedroid app.
+        val isUsbSafTest = providers.gradleProperty("usbSafTest").orNull == "true"
+        applicationId = if (isUsbSafTest) "dev.homedroid.usbsafdiagnostic" else "dev.homedroid"
         minSdk = 26
         targetSdk = 36
-        // Reserve ten Android version codes per release (2.1.1 = 21010, 0.9.9 = 9090).
-        versionCode = 21010
-        versionName = "2.1.1"
+        versionCode = if (isUsbSafTest) 22000 else 21010
+        versionName = if (isUsbSafTest) "2.2.0" else "2.1.1"
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 
@@ -67,7 +67,6 @@ android {
         }
     }
 
-    // One APK per ABI keeps downloads small; the universal APK is for convenience.
     splits {
         abi {
             isEnable = true
@@ -79,8 +78,6 @@ android {
 
     packaging {
         jniLibs {
-            // The daemons are executables disguised as lib*.so. They must be extracted to
-            // nativeLibraryDir (the only exec-allowed location for targetSdk >= 29) and left unstripped.
             useLegacyPackaging = true
             keepDebugSymbols += "**/*.so"
         }
