@@ -38,7 +38,7 @@ android {
 
     defaultConfig {
         // Hardware checks can run beside the release install without replacing its data.
-        applicationId = if (providers.gradleProperty("cameraTest").orNull == "true") "dev.homedroid.cameratest" else "dev.homedroid"
+        applicationId = if (providers.gradleProperty("usbSafTest").orNull == "true") "dev.homedroid.usbsafdiagnostic" else "dev.homedroid"
         minSdk = 26
         targetSdk = 36
         // Reserve ten Android version codes per release (2.1.1 = 21010, 0.9.9 = 9090).
