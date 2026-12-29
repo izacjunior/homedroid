@@ -1,9 +1,9 @@
-name: USB SAF diagnostic APK
+name: USB SAF Bridge 2.2 APK
 
 on:
   push:
     branches:
-      - experiment/usb-saf-bridge-2.1.1
+      - experiment/usb-saf-bridge-2.2
   workflow_dispatch:
 
 permissions:
@@ -22,12 +22,12 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build isolated diagnostic APK
+      - name: Build isolated USB SAF Bridge 2.2 APK
         run: ./gradlew --no-daemon :app:assembleDebug -PusbSafTest=true
-      - name: Upload APKs
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: homedroid-usb-saf-diagnostic
+          name: homedroid-usb-saf-bridge-2.2
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
