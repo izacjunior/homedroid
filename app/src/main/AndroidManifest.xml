@@ -72,6 +72,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".UsbSafDiagnosticActivity" android:exported="false" android:label="USB SAF diagnostic" />
+
         <activity
             android:name=".AppsActivity"
             android:exported="false"
