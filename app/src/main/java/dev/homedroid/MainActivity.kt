@@ -138,6 +138,7 @@ class MainActivity : MobileActivity() {
         page.addView(design.header(getString(R.string.home_tools), getString(R.string.home_tools_body)))
         design.grid(page, listOf(
             design.actionTile(Icon.Dock, getString(R.string.home_dock), getString(R.string.home_dock_body), tone = Tone.Primary, action = { DockActivity.open(this) }),
+            design.actionTile(Icon.Storage, "USB SAF test", "Diagnose USB drive access", action = { startActivity(Intent(this, UsbSafDiagnosticActivity::class.java)) }),
             design.actionTile(Icon.Keypad, getString(R.string.home_macropads), getString(R.string.home_macropads_body), tone = Tone.Primary, action = { MacroPadActivity.open(this) }),
         ))
 
