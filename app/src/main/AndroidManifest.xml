@@ -72,7 +72,12 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".UsbSafDiagnosticActivity" android:exported="false" android:label="USB SAF diagnostic" />
+        <activity android:name=".UsbSafDiagnosticActivity" android:exported="true" android:label="Homedroid USB SAF test">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".AppsActivity"
