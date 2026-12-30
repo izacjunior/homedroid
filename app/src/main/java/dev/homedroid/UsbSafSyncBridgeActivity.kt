@@ -79,6 +79,7 @@ class UsbSafSyncBridgeActivity : Activity() {
         startActivityForResult(intent, request)
     }
 
+    @SuppressLint("WrongConstant")
     @Deprecated("Legacy callback retained for Android 11 compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
