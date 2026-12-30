@@ -1,4 +1,5 @@
 package dev.homedroid
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -32,6 +33,7 @@ class SafStorageActivity : Activity() {
         @Suppress("DEPRECATION")
         startActivityForResult(intent, REQUEST_TARGET)
     }
+    @SuppressLint("WrongConstant")
     @Deprecated("Legacy callback retained for Android 11 compatibility")
     override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
