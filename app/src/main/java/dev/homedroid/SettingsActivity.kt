@@ -201,6 +201,9 @@ class SettingsActivity : MobileActivity() {
         }.view)
         phone.item(design.listRow(Icon.Folder, getString(R.string.settings_storage), getString(R.string.settings_storage_body), Trailing.External) {
             if (Storage.hasAccess(this)) Storage.requestAccess(this) else design.disclose(DisclosureCore.Kind.STORAGE) { Storage.requestAccess(this) }
+        phone.item(design.listRow(Icon.Folder, "SAF storage (experimental)", "Select an external destination and synchronize files") {
+            startActivity(Intent(this, SafStorageActivity::class.java))
+        }.view)
         }.view)
         if (Build.VERSION.SDK_INT >= 31) phone.item(design.listRow(Icon.Info, getString(R.string.settings_phantom), getString(R.string.settings_phantom_body)) {
             val s = design.sheet(getString(R.string.settings_phantom), getString(R.string.settings_phantom_sheet_body))
