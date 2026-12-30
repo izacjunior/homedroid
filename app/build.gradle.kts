@@ -40,8 +40,10 @@ android {
         // Diagnostic package is isolated so it installs alongside the production Homedroid app.
         val isUsbSafTest = providers.gradleProperty("usbSafTest").orNull == "true"
         val isStorageBridge = providers.gradleProperty("storageBridge").orNull == "true"
+        val isSafStorageExperiment = providers.gradleProperty("safStorageExperiment").orNull == "true"
         applicationId = when {
             isStorageBridge -> "dev.homedroid.storagebridge"
+            isSafStorageExperiment -> "dev.homedroid.safexperiment"
             isUsbSafTest -> "dev.homedroid.usbsafdiagnostic"
             else -> "dev.homedroid"
         }
@@ -52,11 +54,13 @@ android {
         targetSdk = 36
         versionCode = when {
             isStorageBridge -> 23000
+            isSafStorageExperiment -> 21120
             isUsbSafTest -> 22000
             else -> 21010
         }
         versionName = when {
             isStorageBridge -> "2.3.0"
+            isSafStorageExperiment -> "2.1.2-saf-experiment"
             isUsbSafTest -> "2.2.0"
             else -> "2.1.1"
         }
