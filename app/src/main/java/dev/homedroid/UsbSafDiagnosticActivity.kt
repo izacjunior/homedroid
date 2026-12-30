@@ -1,5 +1,6 @@
 package dev.homedroid
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -65,6 +66,7 @@ class UsbSafDiagnosticActivity : Activity() {
         startActivityForResult(intent, requestTree)
     }
 
+    @SuppressLint("WrongConstant")
     @Deprecated("Legacy result callback is retained for Android 11 compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
