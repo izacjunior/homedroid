@@ -49,7 +49,7 @@ android {
         }
         manifestPlaceholders["mainActivityEnabled"] = (!isUsbSafTest && !isStorageBridge).toString()
         manifestPlaceholders["usbSafDiagnosticEnabled"] = isUsbSafTest.toString()
-        manifestPlaceholders["storageBridgeActivityEnabled"] = isStorageBridge.toString()
+        manifestPlaceholders["storageBridgeActivityEnabled"] = (isStorageBridge || isSafStorageExperiment).toString()
         minSdk = 26
         targetSdk = 36
         versionCode = when {
